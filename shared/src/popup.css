@@ -20,6 +20,10 @@ body {
   width: 500px;
 }
 
+.options #content {
+  width: auto;
+}
+
 #token {
   width: 100%;
 }
@@ -101,6 +105,10 @@ input[type="password"]:focus, input[type="text"]:focus {
   font-size: 14px;
   margin-left: 5px;
   flex: 0;
+}
+
+.options #advanced {
+  display: none;
 }
 
 #header #advanced svg:first-child {

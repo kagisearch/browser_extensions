@@ -15,6 +15,9 @@
     "default_title": "Kagi Search",
     "default_popup": "src/popup.html"
   },
+  "options_ui": {
+    "page": "src/popup.html?options"
+  },
   "permissions": [
     "cookies",
     "declarativeNetRequestWithHostAccess",

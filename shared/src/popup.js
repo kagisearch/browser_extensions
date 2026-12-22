@@ -16,6 +16,8 @@ if (typeof browser.runtime.getBrowserInfo === 'function') {
   IS_CHROME = false;
 }
 
+const IS_OPTIONS = location.search === '?options';
+
 function setStatus(type) {
   const statusElement = document.querySelector('#status');
   const statusPermissionMessageElement = document.querySelector(
@@ -83,6 +85,7 @@ function setStatus(type) {
 }
 
 async function setup() {
+  document.body.classList.toggle('options', IS_OPTIONS);
   const privacyConsentDiv = document.querySelector('#privacy_consent_message');
   const privacyConsentButton = document.querySelector(
     '#privacy_consent_button',
@@ -193,7 +196,10 @@ async function setup() {
     const showSettingsIcon = icons[0];
     const closeSettingsIcon = icons[1];
 
-    if (forceState === 'close' || tokenDiv.style.display === '') {
+    if (
+      forceState === 'close' ||
+      (!forceState && tokenDiv.style.display === '')
+    ) {
       showSettingsIcon.style.display = '';
       closeSettingsIcon.style.display = 'none';
       tokenDiv.style.display = 'none';
@@ -324,6 +330,9 @@ async function setup() {
     imageSearchMenuCheckbox.checked = image_search_context_menu_enabled;
     privacyConsentDiv.style.display =
       privacy_consent || IS_CHROME ? 'none' : '';
+    if (IS_OPTIONS && (privacy_consent || IS_CHROME)) {
+      toggleAdvancedDisplay('open');
+    }
 
     if ((privacy_consent || IS_CHROME) && token) {
       tokenInput.value = token;
@@ -487,7 +496,7 @@ async function setup() {
       tokenDiv.style.display = 'none';
       advancedToggle.style.display = '';
       saveErrorDiv.style.display = 'none';
-      toggleAdvancedDisplay('close');
+      toggleAdvancedDisplay(IS_OPTIONS ? 'open' : 'close');
     } else if (data.type === 'save-error') {
       showSavingError();
     }
